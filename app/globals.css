@@ -1,26 +1,139 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+/* ⚠️ VS Code error အတွက် အပေါ်ဆုံးမှာ ဒါလေး ထည့်ပေးနိုင်ပါတယ် */
+/* @css { @custom-variant dark (&:is(.dark *)); } */
+@custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-blue: #94eaff;
+  --color-light-100: #e7f2ff;
+  --color-light-200: #bdbdbd;
+  --color-border-dark: #151024;
+  --color-dark-100: #0d161a;
+  --color-dark-200: #182830;
+  --radius: 0.625rem;
+  --background: #030708;
+  --foreground: #ffffff;
+  --primary: #59deca;
+  --ring: #59deca;
+  /* ... အခြား variable များ ... */
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-blue: var(--color-blue);
+  --color-light-100: var(--color-light-100);
+  --color-light-200: var(--color-light-200);
+  --color-border-dark: var(--color-border-dark);
+  --color-dark-100: var(--color-dark-100);
+  --color-dark-200: var(--color-dark-200);
+  --color-primary: var(--primary);
+  --color-border: var(--border);
+  --color-ring: var(--ring);
+  --font-schibsted-grotesk: "Schibsted Grotesk", sans-serif;
+  /* ... အခြား theme mapping များ ... */
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* --- UTILITIES --- */
+@utility flex-center {
+  @apply flex items-center justify-center;
+}
+
+@utility text-gradient {
+  @apply to-blue bg-gradient-to-b from-white via-white bg-clip-text font-semibold text-transparent;
+}
+
+@utility glass {
+  @apply bg-[#12121280]/50 rounded-md bg-clip-padding backdrop-filter backdrop-blur-xl border-b border-border-dark;
+}
+
+@utility card-shadow {
+  box-shadow: 0px 4px 40px 0px #00000066;
+}
+
+/* --- BASE STYLES (v4 မှာ @layer မလိုပါ၊ တိုက်ရိုက်ရေးပါ) --- */
+* {
+  @apply border-border outline-ring/50;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-background text-foreground;
 }
+
+main {
+  @apply mx-auto container flex flex-col sm:px-10 px-5 py-10;
+}
+
+h1 {
+  @apply text-gradient text-6xl font-semibold max-sm:text-4xl;
+}
+
+h3 {
+  @apply font-schibsted-grotesk text-2xl font-bold;
+}
+
+ul {
+  @apply list-disc list-inside;
+}
+
+/* --- COMPONENTS STYLES (Nesting ကို ပိုမိုသန့်ရှင်းအောင် ပြင်ဆင်ထားသည်) --- */
+#home .subheading {
+  @apply text-light-100 text-lg max-sm:text-sm text-center mt-5;
+}
+
+#explore-btn {
+  @apply border-dark-200 bg-dark-100 flex w-fit cursor-pointer rounded-full border px-8 py-3.5 max-sm:w-full text-center;
+}
+#explore-btn a {
+  @apply flex-center gap-2 text-center w-full;
+}
+
+header {
+  @apply glass sticky top-0 z-50;
+}
+header nav {
+  @apply flex flex-row justify-between mx-auto container sm:px-10 px-5 py-4;
+}
+header .logo {
+  @apply flex flex-row items-center gap-2;
+}
+header .logo p {
+  @apply text-xl font-bold italic max-sm:hidden;
+}
+header ul {
+  @apply flex flex-row items-center gap-6;
+}
+
+
+header ul a {
+  /* လင့်ခ်အားလုံးကို အဖြူရောင်ပြောင်းပြီး mouse တင်ရင် အပြာစိမ်းရောင်ပြောင်းစေချင်ရင် */
+  @apply text-white hover:text-primary transition-colors; 
+}
+
+.events {
+  @apply grid md:grid-cols-3 gap-10 sm:grid-cols-2 grid-cols-1;
+}
+
+#event-card {
+  @apply flex flex-col gap-3;
+}
+#event-card .poster {
+  @apply h-[300px] w-full rounded-lg object-cover;
+}
+#event-card .title {
+  @apply text-[20px] font-semibold line-clamp-1;
+}
+#event-card p {
+  @apply text-light-200 text-sm font-light;
+}
+#event-card .datetime {
+  @apply text-light-200 flex flex-row flex-wrap items-center gap-4;
+}
+#event-card .datetime div {
+  @apply flex flex-row gap-2;
+}
+
+
+/* #event အောက်က ကျန်တဲ့ component များကိုလည်း ယခုလို Nesting ဖြည်ပြီး ရေးပေးပါ */
